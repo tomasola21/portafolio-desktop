@@ -1,0 +1,8 @@
+use rusqlite::{Connection,params};use serde::Serialize;
+#[derive(Serialize)]struct Transaction{id:i64,description:String,category:String,amount:f64,kind:String}
+fn db()->rusqlite::Result<Connection>{let c=Connection::open("pocket-budget.sqlite3")?;c.execute_batch("CREATE TABLE IF NOT EXISTS transactions(id INTEGER PRIMARY KEY,description TEXT NOT NULL,category TEXT NOT NULL,amount REAL NOT NULL,kind TEXT NOT NULL,date TEXT NOT NULL); CREATE TABLE IF NOT EXISTS categories(id INTEGER PRIMARY KEY,name TEXT UNIQUE NOT NULL);")?;Ok(c)}
+/// Devuelve transacciones locales para el resumen y los filtros.
+#[tauri::command]fn listar_transacciones()->Result<Vec<Transaction>,String>{let c=db().map_err(|e|e.to_string())?;let mut q=c.prepare("SELECT id,description,category,amount,kind FROM transactions ORDER BY date DESC,id DESC").map_err(|e|e.to_string())?;let rows=q.query_map([],|r|Ok(Transaction{id:r.get(0)?,description:r.get(1)?,category:r.get(2)?,amount:r.get(3)?,kind:r.get(4)?})).map_err(|e|e.to_string())?;rows.collect::<Result<Vec<_>,_>>().map_err(|e|e.to_string())}
+/// Registra un movimiento de ingreso o gasto en SQLite.
+#[tauri::command]fn crear_transaccion(description:String,category:String,amount:f64,kind:String)->Result<i64,String>{let c=db().map_err(|e|e.to_string())?;c.execute("INSERT INTO transactions(description,category,amount,kind,date) VALUES(?1,?2,?3,?4,date('now'))",params![description,category,amount,kind]).map_err(|e|e.to_string())?;Ok(c.last_insert_rowid())}
+pub fn run(){tauri::Builder::default().invoke_handler(tauri::generate_handler![listar_transacciones,crear_transaccion]).run(tauri::generate_context!()).expect("error al iniciar Pocket Budget");}

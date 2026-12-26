@@ -1,3 +1,0 @@
-CREATE TABLE IF NOT EXISTS productos (id INTEGER PRIMARY KEY AUTOINCREMENT, sku TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, costo REAL NOT NULL, precio REAL NOT NULL, stock INTEGER NOT NULL DEFAULT 0, minimo INTEGER NOT NULL DEFAULT 0);
-CREATE TABLE IF NOT EXISTS movimientos (id INTEGER PRIMARY KEY AUTOINCREMENT, producto_id INTEGER NOT NULL, tipo TEXT NOT NULL CHECK(tipo IN ('entrada','salida')), cantidad INTEGER NOT NULL, creado_en TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(producto_id) REFERENCES productos(id));
-INSERT OR IGNORE INTO productos(sku,nombre,costo,precio,stock,minimo) VALUES ('TOR-001','Tornillo 1/4',0.12,0.35,120,30),('PIN-001','Pintura blanca 1L',8.50,12.50,8,10),('LLA-001','Llave ajustable',11.00,18.90,9,5);

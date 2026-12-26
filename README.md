@@ -1,31 +1,18 @@
-# Portafolio desktop para ferreteria
+# Portafolio desktop y local
 
-Portafolio personal de cuatro demostraciones honestas para explorar inventario,
-ventas, reportes y compras en una ferreteria. No son trabajos para clientes ni
-productos puestos en produccion: son ejercicios practicos, documentados y
-reproducibles.
+Cuatro proyectos personales de práctica y demostración sobre software local. No son trabajos de clientes, productos comerciales ni evidencia de experiencia profesional: cada carpeta es un ejercicio autocontenido para explorar una arquitectura y un dominio diferente.
 
-| Proyecto | Tecnologia | Enfoque | Estado |
+| Proyecto | Problema | Stack | Que demuestra |
 |---|---|---|---|
-| `01-ferre-stock-tauri` | TypeScript, React, Tauri, SQLite | Stock, movimientos e indicadores | Prototipo funcional de interfaz y comandos |
-| `02-ferre-ventas-java` | Java Swing, Maven, SQLite | Ventas y margen | Aplicacion compilable y funcional |
-| `03-ferre-reportes-php` | PHP, PDO SQLite, HTML/CSS | CRUD y reportes web locales | Aplicacion web sin framework |
-| `04-ferre-compras-tauri` | TypeScript, React, Tauri, SQLite | Compras, proveedores y alertas | Prototipo estructural |
+| `01-focusdesk-tauri` | Organizar tareas y proyectos personales sin depender de un servidor | TypeScript, React, Tauri, Rust, SQLite | UI por vistas, filtros, estado y comando nativo |
+| `02-biblioteca-java` | Gestionar catalogo y prestamos de una biblioteca pequena | Java 17, Swing, MVC, Maven, SQLite | CRUD local, separacion MVC y eventos de escritorio |
+| `03-turnos-php` | Registrar y consultar turnos de un consultorio pequeno | PHP 8.1+, PDO SQLite, HTML/CSS | Formulario, validacion, persistencia y estados sin framework |
+| `04-pocket-budget-tauri` | Entender ingresos y gastos personales | TypeScript, React, Tauri, Rust, SQLite | Resumen financiero, categorias, filtros y persistencia local |
 
 ## Como ejecutar
 
-Cada README contiene los comandos exactos y los prerrequisitos del proyecto.
-Como resumen:
-
-1. Tauri: instalar Node.js, Rust, Cargo y los prerrequisitos de Tauri; ejecutar `npm install` y `npm run tauri dev` dentro del proyecto.
-2. Java: instalar JDK 17+ y Maven; ejecutar `mvn clean compile` y `mvn exec:java` dentro de `02-ferre-ventas-java`.
-3. PHP: instalar PHP 8.1+ con `pdo_sqlite`; ejecutar `php -S localhost:8080 -t public` dentro de `03-ferre-reportes-php`.
-
-Los datos de ejemplo se crean automaticamente en una base local o se cargan en
-memoria, segun el proyecto. Las bases generadas no forman parte del portafolio.
+Cada README contiene los prerrequisitos y comandos exactos. En resumen, los proyectos Tauri requieren Node.js, Rust y las dependencias de escritorio de Tauri; Java requiere JDK 17 y Maven; PHP requiere PHP 8.1+ con PDO SQLite. Las bases se crean en tiempo de ejecucion y no se versionan.
 
 ## Alcance honesto
 
-El foco es demostrar organizacion de codigo, persistencia SQLite, interfaces de
-escritorio y reportes basicos. No incluye autenticacion, sincronizacion remota,
-facturacion fiscal, despliegue ni garantias de uso comercial.
+Son demostraciones educativas sin autenticacion, sincronizacion, copias de seguridad, facturacion, despliegue ni garantias de uso real. Los datos incluidos son ficticios y no representan clientes.
