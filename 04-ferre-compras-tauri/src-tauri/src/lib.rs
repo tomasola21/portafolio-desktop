@@ -1,0 +1,8 @@
+mod db;
+use serde::Serialize;
+#[derive(Serialize)] struct Alert { producto: String, stock: i64, minimo: i64 }
+#[tauri::command]
+fn listar_alertas() -> Result<Vec<Alert>, String> { let c = db::open("ferre-compras.sqlite3").map_err(|e|e.to_string())?; let mut q = c.prepare("SELECT nombre, stock, minimo FROM productos WHERE stock <= minimo").map_err(|e|e.to_string())?; let rows = q.query_map([], |r| Ok(Alert { producto:r.get(0)?, stock:r.get(1)?, minimo:r.get(2)? })).map_err(|e|e.to_string())?; rows.collect::<Result<Vec<_>,_>>().map_err(|e|e.to_string()) }
+#[tauri::command] fn listar_proveedores() -> Result<Vec<(i64,String)>,String> { let c=db::open("ferre-compras.sqlite3").map_err(|e|e.to_string())?; let mut q=c.prepare("SELECT id,nombre FROM proveedores ORDER BY nombre").map_err(|e|e.to_string())?; let rows=q.query_map([],|r|Ok((r.get(0)?,r.get(1)?))).map_err(|e|e.to_string())?; rows.collect::<Result<Vec<_>,_>>().map_err(|e|e.to_string()) }
+#[tauri::command] fn crear_orden(proveedor_id:i64, producto:String, cantidad:i64, costo:f64)->Result<(),String>{if cantidad<1{return Err("La cantidad debe ser positiva".into())}let c=db::open("ferre-compras.sqlite3").map_err(|e|e.to_string())?;c.execute("INSERT INTO ordenes_compra(proveedor_id) VALUES(?)",[proveedor_id]).map_err(|e|e.to_string())?;let id=c.last_insert_rowid();c.execute("INSERT INTO ordenes_compra_detalle(orden_id,producto,cantidad,costo) VALUES(?,?,?,?)",(id,producto,cantidad,costo)).map_err(|e|e.to_string())?;Ok(())}
+#[cfg_attr(mobile, tauri::mobile_entry_point)] pub fn run(){tauri::Builder::default().invoke_handler(tauri::generate_handler![listar_alertas,listar_proveedores,crear_orden]).run(tauri::generate_context!()).expect("error al ejecutar Tauri");}
