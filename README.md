@@ -1,5 +1,9 @@
 # Portafolio desktop y local
 
+La portada visual del portafolio está disponible en `index.html`, con estilos en
+`styles.css` e imágenes referenciales en `assets/`. Puede publicarse directamente
+con GitHub Pages porque no requiere compilación.
+
 Cinco proyectos personales de práctica y demostración sobre software local. No son trabajos de clientes, productos comerciales ni evidencia de experiencia profesional: cada carpeta es un ejercicio autocontenido para explorar una arquitectura y un dominio diferente.
 
 | Proyecto | Problema | Stack | Que demuestra |

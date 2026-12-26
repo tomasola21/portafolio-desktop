@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portafolio de proyectos de software local, escritorio y web de Tomas Olay.">
+  <title>Tomas Olay | Software que resuelve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#inicio"><span class="brand-symbol">+</span><span>TOMAS<span class="brand-muted">/DEV</span></span></a>
+    <nav aria-label="Navegacion principal"><a href="#proyectos">Proyectos</a><a href="#metodo">Mi enfoque</a><a href="#contacto">Contacto</a></nav>
+    <a class="outline-button" href="https://github.com/tomasola21" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="inicio">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> Desarrollo de software · Portafolio personal</p>
+        <h1>Construyo herramientas que hacen el trabajo <i>más simple.</i></h1>
+        <p class="hero-lead">Soy Tomas, desarrollador en formación. Me gusta convertir problemas cotidianos en productos digitales claros, útiles y bien estructurados.</p>
+        <div class="hero-actions"><a class="primary-button" href="#proyectos">Explorar proyectos <span>↓</span></a><a class="quiet-link" href="https://github.com/tomasola21" target="_blank" rel="noreferrer">Mi GitHub <span>↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-label="Composicion visual de interfaces de software">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="floating-label label-top">05 proyectos personales <b>↗</b></div>
+        <div class="screen screen-main"><div class="screen-bar"><span class="screen-dot red"></span><span class="screen-dot yellow"></span><span class="screen-dot green"></span><small>workspace / today</small></div><div class="screen-inner"><div class="screen-nav"><b>workspace</b><span></span><span></span><span></span></div><div class="screen-heading"><span>Control claro</span><strong>en cada detalle.</strong></div><div class="mini-chart"><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div><div class="mini-cards"><div></div><div></div><div></div></div></div></div>
+        <div class="floating-label label-bottom"><span class="pulse"></span> Disponible para nuevos retos</div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="proyectos"><div class="wrap">
+      <div class="section-intro"><div><p class="kicker"><span></span> Selección de trabajo</p><h2>Proyectos pensados<br>para <em>aprender haciendo.</em></h2></div><p>Una colección de proyectos personales donde practico interfaces, lógica de negocio, persistencia local y arquitectura de software.</p></div>
+      <div class="project-grid">
+        <article class="project-card project-large"><div class="project-image"><img src="assets/focusdesk.svg" alt="Vista referencial del gestor FocusDesk"><span class="image-tag">01 · DESKTOP</span></div><div class="project-info"><div><p class="project-type">Productividad personal</p><h3>FocusDesk</h3></div><a class="arrow-button" href="01-focusdesk-tauri/" aria-label="Ver FocusDesk en GitHub" target="_blank">↗</a><p class="project-description">Un espacio local para organizar proyectos, prioridades y tareas sin depender de un servidor.</p><div class="tech-list"><span>React</span><span>TypeScript</span><span>Tauri</span><span>SQLite</span></div><a class="code-link" href="https://github.com/tomasola21/portafolio-desktop/tree/main/01-focusdesk-tauri" target="_blank" rel="noreferrer">Ver proyecto en GitHub <span>↗</span></a></div></article>
+        <article class="project-card"><div class="project-image"><img src="assets/biblioteca.svg" alt="Vista referencial del sistema Biblioteca Local"><span class="image-tag">02 · DESKTOP</span></div><div class="project-info"><div><p class="project-type">Gestión de recursos</p><h3>Biblioteca Local</h3></div><a class="arrow-button" href="https://github.com/tomasola21/portafolio-desktop/tree/main/02-biblioteca-java" target="_blank" rel="noreferrer">↗</a><p class="project-description">Catálogo de libros y préstamos con una arquitectura MVC clara y persistencia local.</p><div class="tech-list"><span>Java</span><span>Swing</span><span>MVC</span><span>SQLite</span></div><a class="code-link" href="https://github.com/tomasola21/portafolio-desktop/tree/main/02-biblioteca-java" target="_blank" rel="noreferrer">Ver proyecto en GitHub <span>↗</span></a></div></article>
+        <article class="project-card"><div class="project-image"><img src="assets/turnos.svg" alt="Vista referencial de la agenda Turnos PHP"><span class="image-tag">03 · WEB LOCAL</span></div><div class="project-info"><div><p class="project-type">Agenda y atención</p><h3>Turnos PHP</h3></div><a class="arrow-button" href="https://github.com/tomasola21/portafolio-desktop/tree/main/03-turnos-php" target="_blank" rel="noreferrer">↗</a><p class="project-description">Agenda local para registrar y consultar citas con validación y estados sencillos.</p><div class="tech-list"><span>PHP</span><span>PDO</span><span>SQLite</span><span>HTML/CSS</span></div><a class="code-link" href="https://github.com/tomasola21/portafolio-desktop/tree/main/03-turnos-php" target="_blank" rel="noreferrer">Ver proyecto en GitHub <span>↗</span></a></div></article>
+        <article class="project-card"><div class="project-image"><img src="assets/farmacia.svg" alt="Vista referencial de la web Natura Farma"><span class="image-tag">04 · WEB LOCAL</span></div><div class="project-info"><div><p class="project-type">E-commerce conceptual</p><h3>Natura Farma</h3></div><a class="arrow-button" href="https://github.com/tomasola21/portafolio-desktop/tree/main/04-farmacia-web" target="_blank" rel="noreferrer">↗</a><p class="project-description">Catálogo visual de farmacia con filtros, carrito, favoritos y experiencia responsive.</p><div class="tech-list"><span>PHP</span><span>JavaScript</span><span>CSS</span><span>Responsive</span></div><a class="code-link" href="https://github.com/tomasola21/portafolio-desktop/tree/main/04-farmacia-web" target="_blank" rel="noreferrer">Ver proyecto en GitHub <span>↗</span></a></div></article>
+        <article class="project-card"><div class="project-image"><img src="assets/bodega.svg" alt="Vista referencial del inventario de bodega"><span class="image-tag">05 · LOCAL</span></div><div class="project-info"><div><p class="project-type">Operaciones e inventario</p><h3>Inventario Bodega</h3></div><a class="arrow-button" href="https://github.com/tomasola21/portafolio-desktop/tree/main/05-inventario-bodega" target="_blank" rel="noreferrer">↗</a><p class="project-description">Control de existencias con CRUD, movimientos, alertas y dashboard operativo.</p><div class="tech-list"><span>JavaScript</span><span>CRUD</span><span>LocalStorage</span><span>UI</span></div><a class="code-link" href="https://github.com/tomasola21/portafolio-desktop/tree/main/05-inventario-bodega" target="_blank" rel="noreferrer">Ver proyecto en GitHub <span>↗</span></a></div></article>
+      </div>
+    </div></section>
+
+    <section class="method-section wrap" id="metodo"><div class="method-copy"><p class="kicker"><span></span> Mi enfoque</p><h2>Menos ruido.<br><em>Más intención.</em></h2><p>No se trata solo de escribir código. Primero entiendo el problema, luego ordeno la información y finalmente construyo una solución que otra persona pueda usar y mantener.</p></div><div class="method-steps"><div><b>01</b><span><strong>Entender</strong><small>Observar la necesidad antes de elegir la herramienta.</small></span></div><div><b>02</b><span><strong>Construir</strong><small>Separar responsabilidades y cuidar la experiencia.</small></span></div><div><b>03</b><span><strong>Mejorar</strong><small>Probar, documentar y aprender de cada iteración.</small></span></div></div></section>
+
+    <section class="contact wrap" id="contacto"><div><p class="kicker"><span></span> Siguiente proyecto</p><h2>¿Tienes un reto<br>para mí?</h2></div><div><p>Estoy buscando una oportunidad para seguir creciendo y aportar con curiosidad, responsabilidad y ganas de hacer un buen trabajo.</p><a class="primary-button" href="https://github.com/tomasola21" target="_blank" rel="noreferrer">Escríbeme por GitHub <span>↗</span></a></div></section>
+  </main>
+  <footer class="wrap"><span>© 2026 Tomas Olay · Portafolio personal</span><span>Hecho con curiosidad y código.</span></footer>
+</body>
+</html>
